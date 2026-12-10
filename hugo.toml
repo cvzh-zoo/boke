@@ -1,7 +1,7 @@
 # ---------- 站点 ----------
 baseURL = "https://boek.966404.xyz/"
 locale = "zh-cn"
-title = "拾光笔记"
+title = "幻海記憶"
 theme = "yinyang"
 defaultContentLanguage = "zh-cn"
 enableRobotsTXT = true
@@ -20,10 +20,10 @@ enableRobotsTXT = true
 
 # ---------- 主题参数 ----------
 [params]
-  headTitle = "拾光笔记"          # 页面左上角标题，留空则用 author.name
+  headTitle = "幻海記憶"          # 页面左上角标题，留空则用 author.name
   description = "记录技术与生活"   # 首页副标题
   mainSections = ["posts"]        # 首页只列这个 section 下的文章
-  favicon = "/logo.png"           # 站点图标，文件在 static/logo.png
+  favicon = "/favicon.svg"        # 站点图标（💞），文件在 static/favicon.svg
   disqus = ""                     # 填 Disqus 短名才有评论区，留空即关闭
   postHeaderContent = ""          # 每篇文章正文前插入的内容
   postFooterContent = ""          # 每篇文章正文后插入的内容（版权声明等）
@@ -33,10 +33,6 @@ enableRobotsTXT = true
   homepage = "/about/"
 
 # ---------- 导航 ----------
-[[params.socials]]
-  name = "关于"
-  link = "/about/"
-
 [[params.socials]]
   name = "RSS"
   link = "/index.xml"
