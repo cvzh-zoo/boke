@@ -1,4 +1,4 @@
-# 拾光笔记 · Hugo + yinyang 博客站
+# 記憶 · Hugo + yinyang 博客站
 
 用本地 Hugo 0.171.2 生成的静态博客工程，主题为 [yinyang](https://github.com/joway/hugo-theme-yinyang)（黑白极简，MIT）。
 

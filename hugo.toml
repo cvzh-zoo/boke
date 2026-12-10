@@ -1,10 +1,15 @@
 # ---------- 站点 ----------
 baseURL = "https://boek.966404.xyz/"
 locale = "zh-cn"
-title = "幻海記憶"
+title = "記憶"
 theme = "yinyang"
 defaultContentLanguage = "zh-cn"
 enableRobotsTXT = true
+
+# ---------- 输出格式 ----------
+# 首页额外输出 index.json，供站内搜索读取
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
 
 # ---------- Markdown / 代码高亮 ----------
 [markup]
@@ -20,19 +25,42 @@ enableRobotsTXT = true
 
 # ---------- 主题参数 ----------
 [params]
-  headTitle = "幻海記憶"          # 页面左上角标题，留空则用 author.name
+  headTitle = "記憶"              # 页面左上角标题，留空则用 author.name
   description = "记录技术与生活"   # 首页副标题
   mainSections = ["posts"]        # 首页只列这个 section 下的文章
-  favicon = "/favicon.svg"        # 站点图标（💞），文件在 static/favicon.svg
+  extraCSSFiles = ["/css/custom.css"]  # 叠加自定义样式，文件在 static/css/custom.css
+  favicon = "/favicon.ico"        # 站点图标（💕），多尺寸 ICO：16/32/48/64，在 static/favicon.ico
   disqus = ""                     # 填 Disqus 短名才有评论区，留空即关闭
   postHeaderContent = ""          # 每篇文章正文前插入的内容
   postFooterContent = ""          # 每篇文章正文后插入的内容（版权声明等）
 
 [params.author]
-  name = "拾光"                   # 文章页显示的 @作者
+  name = "記憶"                   # 文章页显示的 @作者
   homepage = "/about/"
 
 # ---------- 导航 ----------
+# 页眉主导航：按 weight 从小到大从左到右排，整行靠右对齐
+[[menu.main]]
+  name = "Home"
+  url = "/"
+  weight = 1
+
+[[menu.main]]
+  name = "Favorites"
+  url = "https://favorites.966404.xyz/"
+  weight = 2
+
+[[menu.main]]
+  name = "Farm"
+  url = "https://duoo.966404.xyz/"
+  weight = 3
+
+[[menu.main]]
+  name = "About"
+  url = "/about/"
+  weight = 4
+
+# 附加链接（RSS 等），排在主导航之后
 [[params.socials]]
   name = "RSS"
   link = "/index.xml"

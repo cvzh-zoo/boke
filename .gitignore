@@ -8,3 +8,6 @@ resources/_gen/
 # 系统垃圾文件
 .DS_Store
 Thumbs.db
+
+# 本地预览用的 hugo.exe（60MB，不入库）
+tools/

@@ -1,0 +1,267 @@
+/* 项目自定义样式：在主题 CSS 之后加载，用于局部覆盖 */
+
+/* 内容少时把页脚贴到页面底部（sticky footer）。
+   用 :has() 逐层下钻，因为文章页的页脚嵌在第二层 .row > .col-xs-12 里 */
+article:has(.site-footer) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+article .row:has(.site-footer) {
+  flex: 1 1 auto;
+}
+
+article .col-xs-12:has(.site-footer) {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 页眉：对齐 blog.turingzy.cn —— 标题与右上角按钮同一行。
+   按钮用绝对定位固定在内容区右上角，窄屏下不会被 flex/grid 压缩或挤出视口 */
+article {
+  position: relative;
+}
+
+.header-title-wrapper {
+  margin-top: 32px;
+}
+
+.header-title {
+  margin: 0;
+  display: inline-block;
+  min-width: 0;
+}
+
+.header-actions {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header-actions a,
+.header-actions .theme-toggle,
+.header-actions #search-toggle {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-color);
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+#search-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+#search-toggle:hover,
+.header-actions .theme-toggle:hover {
+  color: var(--secondary-text);
+}
+
+/* 导航行：Home / Favorites / Farm / About / RSS 靠右对齐，
+   最后一项右边缘与内容区右侧齐平 */
+.header-items {
+  margin: 8px 0 6px;
+  justify-content: flex-end;
+}
+
+.header-item {
+  margin: 0 0 0 18px;
+}
+
+.header-item:last-child {
+  margin-right: 0;
+}
+
+/* ---- 站内搜索弹层（样式取自 blog.turingzy.cn，变量换成本主题的） ---- */
+.search-modal {
+  position: fixed;
+  inset: 0;
+  margin: 12vh auto auto;
+  max-width: 620px;
+  width: 90%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-color);
+  overflow: visible;
+  z-index: 10000;
+}
+
+.search-modal:not([open]) {
+  display: none;
+}
+
+.search-modal::backdrop {
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+.search-container {
+  position: relative;
+  width: 100%;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 75vh;
+}
+
+.search-header {
+  display: flex;
+  align-items: center;
+  padding: 14px 18px;
+  gap: 12px;
+}
+
+.search-input-icon {
+  color: var(--secondary-text);
+  flex-shrink: 0;
+}
+
+.search-input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 1.05rem;
+  color: var(--text-color);
+  font-family: inherit;
+}
+
+.search-input::placeholder {
+  color: var(--secondary-text);
+  font-size: 0.95rem;
+}
+
+.search-close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.search-close-btn kbd {
+  font-family: inherit;
+  font-size: 0.82rem;
+  border: none;
+  background: none;
+  color: var(--secondary-text);
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.search-close-btn:hover kbd {
+  color: var(--text-color);
+}
+
+.search-results:empty {
+  display: none;
+  padding: 0;
+}
+
+.search-results:not(:empty) {
+  display: block;
+  padding: 8px 0;
+  border-top: 1px solid var(--border-color);
+  overflow-y: auto;
+  max-height: calc(75vh - 65px);
+}
+
+.search-hint {
+  padding: 30px 20px;
+  text-align: center;
+  color: var(--secondary-text);
+  font-size: 0.9rem;
+}
+
+.search-results-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.search-result-item {
+  margin: 4px 10px;
+  border-radius: 6px;
+  transition: background-color 0.15s;
+}
+
+.search-result-item:hover {
+  background-color: rgba(128, 128, 128, 0.1);
+}
+
+.search-result-link {
+  display: block;
+  padding: 10px 14px;
+  text-decoration: none !important;
+  color: inherit;
+}
+
+.search-result-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-color);
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.search-result-meta {
+  font-size: 0.8rem;
+  color: var(--secondary-text);
+  margin-bottom: 6px;
+}
+
+.search-result-snippet {
+  font-size: 0.85rem;
+  color: var(--secondary-text);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.search-highlight {
+  background-color: rgba(255, 235, 59, 0.4);
+  color: inherit;
+  padding: 1px 2px;
+  border-radius: 2px;
+}
+
+[data-theme="dark"] .search-highlight {
+  background-color: rgba(0, 229, 255, 0.28);
+}
+
+/* 页脚：样式对齐 blog.turingzy.cn（居中、每项一行、上下留白），
+   同时保留 margin-top:auto 让它贴在页面底部 */
+.site-footer {
+  margin-top: auto;
+  margin-bottom: 20px;
+  padding: 10px 0;
+  border-top: 2px solid var(--border-color);
+  text-align: center;
+  font-size: 15px;
+}
+
+.site-footer-item {
+  margin: 5px 0;
+}
+
+/* 列表区不设最小高度；列表与页脚之间保留 24px 呼吸位 */
+#posts-list {
+  min-height: 0;
+  margin-bottom: 24px;
+}

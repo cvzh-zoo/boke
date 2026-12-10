@@ -1,17 +1,30 @@
 {{ $curLang := .Site.Language.Lang }}
 <header>
-  {{ if .IsHome }}
-  <h1 class="header-title">
-    <a href="{{ .Site.LanguagePrefix }}/">{{ or .Site.Params.headTitle .Site.Params.author.name }}</a>
-  </h1>
-  {{ else }}
-  <div class="header-title">
-    <a href="{{ .Site.LanguagePrefix }}/">{{ or .Site.Params.headTitle .Site.Params.author.name }}</a>
+  <div class="header-title-wrapper">
+    {{ if .IsHome }}
+    <h1 class="header-title">
+      <a href="{{ .Site.LanguagePrefix }}/">{{ or .Site.Params.headTitle .Site.Params.author.name }}</a>
+    </h1>
+    {{ else }}
+    <div class="header-title">
+      <a href="{{ .Site.LanguagePrefix }}/">{{ or .Site.Params.headTitle .Site.Params.author.name }}</a>
+    </div>
+    {{ end }}
+    <div class="header-actions">
+      <button id="search-toggle" type="button" aria-label="搜索文章" title="搜索文章（Ctrl+K）">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </button>
+      <button id="theme-toggle" onclick="toggleTheme()" class="theme-toggle" aria-label="切换深色/浅色模式" title="切换深色/浅色模式">🌙</button>
+    </div>
+  </div>
+</header>
+<div class="row header-items">
+
+  {{ range .Site.Menus.main }}
+  <div class="header-item">
+    <a href="{{ .URL }}"{{ if hasPrefix .URL "http" }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a>
   </div>
   {{ end }}
-  <div class="header-subtitle">{{ .Site.Params.Description }}</div>
-</header>
-<div class="row header-items" style="justify-content:flex-end">
 
   {{ range .Site.Params.socials }}
   <div class="header-item">
@@ -19,11 +32,6 @@
   </div>
   {{ end }}
 
-  <div class="header-item">
-    <button id="theme-toggle" onclick="toggleTheme()" class="theme-toggle" aria-label="切换深色/浅色模式" title="切换深色/浅色模式">
-      🌙
-    </button>
-  </div>
 </div>
 <div class="row">
   {{ range hugo.Sites -}} {{ if ne .Language.Lang $curLang }}
@@ -33,3 +41,15 @@
   {{ end }} {{ end }}
 </div>
 <div class="header-line"></div>
+
+<dialog class="search-modal" id="search-modal">
+  <div class="search-container">
+    <div class="search-header">
+      <svg class="search-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input id="search-input" class="search-input" type="search" placeholder="搜索标题、标签或正文" autocomplete="off" spellcheck="false" />
+      <button type="button" class="search-close-btn" id="search-close" aria-label="关闭搜索"><kbd>Esc</kbd></button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</dialog>
+<script src="/js/search.js" defer></script>

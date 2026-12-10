@@ -6,7 +6,7 @@ draft = false
 
 这里写你自己的介绍：你是谁、在做什么、这个博客打算记录什么。
 
-- 站点名：拾光笔记
+- 站点名：記憶
 - 技术栈：Hugo + yinyang 主题
 - 联系方式：可以在 `hugo.toml` 的 `[[params.socials]]` 里加邮箱、GitHub、Telegram 等链接
 
