@@ -1,0 +1,42 @@
+# ---------- 站点 ----------
+baseURL = "https://boek.966404.xyz/"
+locale = "zh-cn"
+title = "拾光笔记"
+theme = "yinyang"
+defaultContentLanguage = "zh-cn"
+enableRobotsTXT = true
+
+# ---------- Markdown / 代码高亮 ----------
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      # 允许正文写原始 HTML（主题的 gallery 短代码、视频嵌入等都依赖它）
+      unsafe = true
+  [markup.highlight]
+    guessSyntax = true
+    noClasses = false
+    style = "tango"
+    tabWidth = 2
+
+# ---------- 主题参数 ----------
+[params]
+  headTitle = "拾光笔记"          # 页面左上角标题，留空则用 author.name
+  description = "记录技术与生活"   # 首页副标题
+  mainSections = ["posts"]        # 首页只列这个 section 下的文章
+  favicon = "/logo.png"           # 站点图标，文件在 static/logo.png
+  disqus = ""                     # 填 Disqus 短名才有评论区，留空即关闭
+  postHeaderContent = ""          # 每篇文章正文前插入的内容
+  postFooterContent = ""          # 每篇文章正文后插入的内容（版权声明等）
+
+[params.author]
+  name = "拾光"                   # 文章页显示的 @作者
+  homepage = "/about/"
+
+# ---------- 导航 ----------
+[[params.socials]]
+  name = "关于"
+  link = "/about/"
+
+[[params.socials]]
+  name = "RSS"
+  link = "/index.xml"
